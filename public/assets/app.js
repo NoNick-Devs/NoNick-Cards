@@ -5,6 +5,8 @@
   const notify = text => {
     toast.textContent = text;
     toast.hidden = false;
+    const dialogStatus = document.querySelector('[data-dialog-status]');
+    if (dialogStatus) dialogStatus.textContent = text;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toast.hidden = true; }, 3500);
   };
