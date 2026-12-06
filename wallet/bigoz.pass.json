@@ -18,21 +18,21 @@
     "secondaryFields": [
       {
         "key": "role",
-        "label": "RUOLO",
+        "label": "ROLE",
         "value": "MLO Developer"
       }
     ],
     "auxiliaryFields": [
       {
         "key": "email",
-        "label": "CONTATTO",
+        "label": "CONTACT",
         "value": "bigoz@nonick.it"
       }
     ],
     "backFields": [
       {
         "key": "profile",
-        "label": "Profilo",
+        "label": "Profile",
         "value": "https://card.nonick.it/bigoz/"
       },
       {

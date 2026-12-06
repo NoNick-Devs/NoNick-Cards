@@ -10,7 +10,7 @@ const prefix = base.pathname.replace(/\/$/, '');
 for (const filename of ['index.html', '404.html', ...members.map(member => `${member.slug}/index.html`)]) {
   const html = await readFile(path.join(dist, filename), 'utf8');
   const current = new URL(filename.replace(/index\.html$/, ''), base.href + (base.href.endsWith('/') ? '' : '/'));
-  assert(html.includes('lang="it"'), `${filename}: language missing`);
+  assert(html.includes('lang="en"'), `${filename}: language missing`);
   assert(!html.includes('undefined'), `${filename}: undefined value`);
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const target = new URL(match[1].replace(/&amp;/g, '&'), current);
@@ -33,6 +33,6 @@ for (const member of members) {
   const pass = JSON.parse(await readFile(path.join(root, 'wallet', `${member.slug}.pass.json`), 'utf8'));
   assert.equal(pass.barcodes[0].message, `${base.href.replace(/\/$/, '')}/${member.slug}/`);
   const html = await readFile(path.join(dist, member.slug, 'index.html'), 'utf8');
-  assert.equal(html.includes('Aggiungi a Apple Wallet'), Boolean(member.walletUrl), 'Wallet should be available only with a real signed pass');
+  assert.equal(html.includes('Add to Apple Wallet'), Boolean(member.walletUrl), 'Wallet should be available only with a real signed pass');
 }
 console.log(`Checked ${members.length} card(s): links, assets, vCards, QR assets and Wallet configuration.`);

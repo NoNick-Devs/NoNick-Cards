@@ -14,7 +14,7 @@
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(profileUrl);
-      notify('Link copiato. Condividilo dove vuoi.');
+      notify('Link copied. Share it anywhere.');
     } catch {
       const field = document.createElement('textarea');
       field.value = profileUrl;
@@ -24,7 +24,7 @@
       field.select();
       const copied = document.execCommand('copy');
       field.remove();
-      notify(copied ? 'Link copiato. Condividilo dove vuoi.' : `Copia questo link: ${profileUrl}`);
+      notify(copied ? 'Link copied. Share it anywhere.' : `Copy this link: ${profileUrl}`);
     }
   };
   document.querySelectorAll('[data-open-qr]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
@@ -33,7 +33,7 @@
   document.querySelector('[data-copy]')?.addEventListener('click', copyLink);
   document.querySelector('[data-share]')?.addEventListener('click', async () => {
     if (navigator.share) {
-      try { await navigator.share({ title: `${document.body.dataset.profileName} · NoNick`, text: 'Il mio biglietto da visita digitale.', url: profileUrl }); }
+      try { await navigator.share({ title: `${document.body.dataset.profileName} · NoNick`, text: 'My digital business card.', url: profileUrl }); }
       catch (error) { if (error.name !== 'AbortError') await copyLink(); }
     } else await copyLink();
   });
