@@ -6,8 +6,9 @@ import QRCode from 'qrcode';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
 const { site, members } = JSON.parse(await readFile(path.join(root, 'data/cards.json'), 'utf8'));
-const baseUrl = (process.env.SITE_URL || site.baseUrl).replace(/\/$/, '');
-if (new URL(baseUrl).protocol !== 'https:') throw new Error('SITE_URL must use HTTPS.');
+const siteAddress = new URL(process.env.SITE_URL || site.baseUrl);
+if (siteAddress.protocol !== 'https:' || siteAddress.search || siteAddress.hash || siteAddress.username || siteAddress.password) throw new Error('SITE_URL must be an HTTPS address without query, fragment or credentials.');
+const baseUrl = siteAddress.href.replace(/\/$/, '');
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const vcf = value => String(value).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
 const foldVcardLine = line => {
