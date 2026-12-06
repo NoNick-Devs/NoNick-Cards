@@ -1,0 +1,16 @@
+{
+  "name": "nonick-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NoNick digital business cards, vCards and Wallet distribution on GitHub Pages.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "1.5.4"
+  },
+  "engines": { "node": ">=22" }
+}

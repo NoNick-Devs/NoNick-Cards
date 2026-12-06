@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "description": "BigoZ · NoNick Digital Business Card",
+  "organizationName": "NoNick",
+  "serialNumber": "nonick-bigoz-v1",
+  "logoText": "NoNick",
+  "foregroundColor": "rgb(245, 249, 246)",
+  "backgroundColor": "rgb(21, 43, 30)",
+  "labelColor": "rgb(151, 238, 103)",
+  "generic": {
+    "primaryFields": [
+      {
+        "key": "name",
+        "label": "NONICK DEV TEAM",
+        "value": "BigoZ"
+      }
+    ],
+    "secondaryFields": [
+      {
+        "key": "role",
+        "label": "RUOLO",
+        "value": "MLO Developer"
+      }
+    ],
+    "auxiliaryFields": [
+      {
+        "key": "email",
+        "label": "CONTATTO",
+        "value": "bigoz@nonick.it"
+      }
+    ],
+    "backFields": [
+      {
+        "key": "profile",
+        "label": "Profilo",
+        "value": "https://card.nonick.it/bigoz/"
+      },
+      {
+        "key": "store",
+        "label": "NoNick Store",
+        "value": "https://store.nonick.it"
+      },
+      {
+        "key": "discord",
+        "label": "Discord",
+        "value": "https://discord.nonick.it"
+      }
+    ]
+  },
+  "barcodes": [
+    {
+      "format": "PKBarcodeFormatQR",
+      "message": "https://card.nonick.it/bigoz/",
+      "messageEncoding": "iso-8859-1",
+      "altText": "card.nonick.it/bigoz"
+    }
+  ]
+}
