@@ -14,7 +14,7 @@
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(profileUrl);
-      notify('Link copied. Share it anywhere.');
+      notify('Link copied.');
     } catch {
       const field = document.createElement('textarea');
       field.value = profileUrl;
@@ -24,7 +24,7 @@
       field.select();
       const copied = document.execCommand('copy');
       field.remove();
-      notify(copied ? 'Link copied. Share it anywhere.' : `Copy this link: ${profileUrl}`);
+      notify(copied ? 'Link copied.' : `Copy this link: ${profileUrl}`);
     }
   };
   document.querySelectorAll('[data-open-qr]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
